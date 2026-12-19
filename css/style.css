@@ -1,0 +1,423 @@
+/* ==========================================================
+   Skymiler World Run Series 2027 – Stylesheet
+   Schulprojekt BZZ Stäfa · nur HTML/CSS/Vanilla-JS
+   ========================================================== */
+
+:root {
+  /* CI Skymiler */
+  --navy: #0E2A47;
+  --tuerkis: #19A39A;
+  --tuerkis-dunkel: #0D7A73;   /* für Text/Links: besserer Kontrast auf Hell */
+  --koralle: #FF6B4A;
+  --offwhite: #F6F4EF;
+  --weiss: #FFFFFF;
+  --grau: #5B6675;
+  --grau-hell: #DCE0E5;
+  --pin: #B4BAC2;              /* "Sicherheitsnadeln" der Startnummer-Karten */
+
+  --schrift: "Segoe UI", Arial, sans-serif;
+  --radius: 14px;
+  --schatten: 0 6px 18px rgba(14, 42, 71, 0.10);
+  --breite: 1180px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--schrift);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--navy);
+  background: var(--offwhite);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .6em; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 800; }
+h3 { font-size: 1.25rem; }
+p  { margin: 0 0 1em; }
+
+a { color: var(--tuerkis-dunkel); }
+a:hover { color: var(--navy); }
+
+:focus-visible {
+  outline: 3px solid var(--koralle);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--breite));
+  margin-inline: auto;
+}
+
+.visuell-versteckt {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Sprunglink für Tastatur-Nutzende */
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem;
+  background: var(--koralle); color: var(--navy);
+  padding: .6rem 1rem; border-radius: 8px;
+  font-weight: 700; z-index: 200;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: .8rem 1.6rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font: inherit; font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .15s, background-color .15s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--cta { background: var(--koralle); color: var(--navy); }
+.btn--cta:hover { background: #ff8467; color: var(--navy); }
+.btn--sekundaer { background: var(--tuerkis-dunkel); color: var(--weiss); }
+.btn--sekundaer:hover { background: var(--navy); color: var(--weiss); }
+.btn--outline { border-color: currentColor; color: var(--weiss); background: transparent; }
+.btn--outline:hover { background: rgba(255,255,255,.12); color: var(--weiss); }
+
+/* ---------- Kopfbereich ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--navy);
+  box-shadow: 0 2px 10px rgba(0,0,0,.25);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; min-height: 72px;
+}
+.logo img { height: 46px; width: auto; }
+
+.nav-liste {
+  display: flex; gap: .3rem; align-items: center;
+  list-style: none; margin: 0; padding: 0;
+}
+.nav-liste a {
+  display: block; padding: .5rem .8rem; border-radius: 8px;
+  color: var(--weiss); text-decoration: none; font-weight: 600;
+}
+.nav-liste a:hover { background: rgba(255,255,255,.10); color: var(--weiss); }
+.nav-liste a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--tuerkis); }
+.nav-liste .nav-cta a { background: var(--koralle); color: var(--navy); margin-left: .4rem; }
+.nav-liste .nav-cta a:hover { background: #ff8467; color: var(--navy); }
+
+.burger {
+  display: none;
+  background: none; border: 2px solid rgba(255,255,255,.4); border-radius: 8px;
+  width: 48px; height: 44px; cursor: pointer; padding: 0;
+}
+.burger span, .burger span::before, .burger span::after {
+  display: block; position: relative; margin: 0 auto;
+  width: 24px; height: 3px; background: var(--weiss); border-radius: 2px;
+  transition: transform .2s, opacity .2s;
+}
+.burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+.burger span::before { top: -8px; }
+.burger span::after  { top: 8px; }
+.burger[aria-expanded="true"] span { background: transparent; }
+.burger[aria-expanded="true"] span::before { transform: translateY(8px) rotate(45deg); }
+.burger[aria-expanded="true"] span::after  { transform: translateY(-8px) rotate(-45deg); }
+
+@media (max-width: 960px) {
+  .burger { display: block; }
+  .site-nav {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,.15);
+    display: none;
+  }
+  .site-nav.offen { display: block; }
+  .nav-liste { flex-direction: column; align-items: stretch; padding: .8rem 1.25rem 1.2rem; }
+  .nav-liste a { padding: .8rem 1rem; }
+  .nav-liste .nav-cta a { margin: .5rem 0 0; text-align: center; }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: min(82vh, 720px);
+  display: grid; align-items: end;
+  color: var(--weiss);
+  background: var(--navy) center / cover no-repeat;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(14,42,71,.15) 0%, rgba(14,42,71,.55) 55%, rgba(14,42,71,.92) 100%);
+}
+.hero-inhalt { position: relative; padding: 4rem 0 3rem; }
+.hero .overline {
+  display: inline-block; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  background: var(--tuerkis-dunkel); padding: .25rem .7rem; border-radius: 6px; margin-bottom: 1rem;
+}
+.hero h1 { max-width: 16ch; text-shadow: 0 2px 16px rgba(0,0,0,.35); }
+.hero .claim { font-size: clamp(1.15rem, 2.4vw, 1.5rem); font-style: italic; margin-bottom: 1.6rem; }
+.hero .knoepfe { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+.seitenkopf {
+  background: var(--navy); color: var(--weiss);
+  padding: 3.2rem 0 2.6rem;
+}
+.seitenkopf p { max-width: 65ch; font-size: 1.15rem; opacity: .92; margin: 0; }
+.seitenkopf--bild { background-size: cover; background-position: center; position: relative; }
+.seitenkopf--bild::before { content: ""; position: absolute; inset: 0; background: rgba(14,42,71,.78); }
+.seitenkopf--bild .container { position: relative; }
+
+/* ---------- Abschnitte ---------- */
+.abschnitt { padding: 4rem 0; }
+.abschnitt--weiss { background: var(--weiss); }
+.abschnitt--navy { background: var(--navy); color: var(--weiss); }
+.abschnitt--navy a:not(.btn) { color: #7FE0D8; }
+.abschnitt-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2rem; }
+.abschnitt-kopf h2 { margin: 0; }
+.einleitung { max-width: 65ch; font-size: 1.12rem; }
+
+.raster { display: grid; gap: 1.5rem; }
+.raster--4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.raster--3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.raster--2 { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+
+/* ---------- Startnummer-Karte (Wiedererkennungsmerkmal) ---------- */
+.bib {
+  position: relative;
+  background-color: var(--weiss);
+  color: var(--navy);
+  border-radius: var(--radius);
+  box-shadow: var(--schatten);
+  padding: 2rem 1.6rem 1.6rem;
+  /* vier graue Punkte in den Ecken = Sicherheitsnadeln */
+  background-image:
+    radial-gradient(circle, var(--pin) 4px, transparent 5px),
+    radial-gradient(circle, var(--pin) 4px, transparent 5px),
+    radial-gradient(circle, var(--pin) 4px, transparent 5px),
+    radial-gradient(circle, var(--pin) 4px, transparent 5px);
+  background-size: 12px 12px;
+  background-repeat: no-repeat;
+  background-position: 10px 10px, calc(100% - 10px) 10px, 10px calc(100% - 10px), calc(100% - 10px) calc(100% - 10px);
+}
+.bib--kennzahl { text-align: center; border-top: 6px solid var(--tuerkis); }
+.bib--kennzahl .zahl { display: block; font-size: clamp(2.4rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.1; }
+.bib--kennzahl .label { display: block; font-weight: 600; color: var(--grau); text-transform: uppercase; letter-spacing: .06em; font-size: .9rem; }
+
+/* ---------- Countdown ---------- */
+.countdown-band { background: var(--tuerkis-dunkel); color: var(--weiss); padding: 1.8rem 0; }
+.countdown-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; }
+.countdown-titel { margin: 0; font-size: 1.2rem; font-weight: 700; }
+.countdown-titel small { display: block; font-weight: 400; opacity: .9; font-size: .95rem; }
+.countdown { display: flex; gap: .7rem; list-style: none; margin: 0; padding: 0; }
+.countdown li {
+  background: var(--navy); border-radius: 10px; min-width: 72px;
+  text-align: center; padding: .6rem .5rem;
+}
+.countdown .wert { display: block; font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.countdown .einheit { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; opacity: .85; }
+@media (max-width: 420px) {
+  .countdown { gap: .4rem; }
+  .countdown li { min-width: 0; flex: 1; }
+  .countdown .wert { font-size: 1.6rem; }
+  .countdown .einheit { font-size: .7rem; letter-spacing: 0; }
+}
+
+/* ---------- Renn-Karten ---------- */
+.rennen-liste { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); list-style: none; padding: 0; margin: 0; }
+.renn-karte { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.renn-karte .bildbox { position: relative; aspect-ratio: 16 / 9; background: var(--navy); }
+.renn-karte .bildbox img { width: 100%; height: 100%; object-fit: cover; }
+.farbflaeche {
+  width: 100%; height: 100%;
+  display: grid; place-items: center;
+  color: var(--weiss); font-size: 1.8rem; font-weight: 800; letter-spacing: .04em;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--tuerkis-dunkel) 100%);
+}
+.renn-nr {
+  position: absolute; left: 12px; top: 12px; z-index: 1;
+  background: var(--weiss); color: var(--navy);
+  font-weight: 800; border-radius: 8px; padding: .15rem .6rem; font-size: .95rem;
+}
+.renn-badge {
+  position: absolute; right: 12px; top: 12px; z-index: 1;
+  background: var(--koralle); color: var(--navy);
+  font-weight: 700; border-radius: 999px; padding: .15rem .7rem; font-size: .85rem;
+}
+.renn-karte .text { padding: 1.3rem 1.5rem 1.6rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+.renn-karte h3 { margin: 0; font-size: 1.4rem; }
+.renn-karte .datum { font-weight: 700; color: var(--tuerkis-dunkel); margin: 0; }
+.renn-karte .land { color: var(--grau); margin: 0; font-size: .95rem; }
+.distanzen { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: .3rem 0 .6rem; }
+.distanzen li { border: 1px solid var(--grau-hell); border-radius: 999px; padding: .1rem .65rem; font-size: .85rem; font-weight: 600; }
+.renn-karte .btn { align-self: flex-start; margin-top: auto; padding: .55rem 1.2rem; }
+
+.renn-karte.abgeschlossen .bildbox > :not(.renn-nr):not(.renn-badge) { filter: grayscale(1); opacity: .7; }
+.renn-badge.status-abgeschlossen { background: var(--grau); color: var(--weiss); }
+
+/* ---------- Filter ---------- */
+.filter { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+.filter button {
+  font: inherit; font-weight: 600; cursor: pointer;
+  border: 2px solid var(--navy); background: transparent; color: var(--navy);
+  border-radius: 999px; padding: .45rem 1.1rem;
+}
+.filter button[aria-pressed="true"] { background: var(--navy); color: var(--weiss); }
+.filter button:hover { background: rgba(14,42,71,.08); }
+.filter button[aria-pressed="true"]:hover { background: var(--navy); }
+.treffer { color: var(--grau); margin: -1rem 0 1.5rem; }
+
+/* ---------- Vorteile ---------- */
+.vorteil { padding-top: 2.2rem; }
+.vorteil .icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center; margin-bottom: 1rem;
+  background: var(--offwhite); color: var(--koralle);
+}
+.vorteil .icon svg { width: 30px; height: 30px; }
+
+/* ---------- Preise / Rechner ---------- */
+.preis-tabelle { width: 100%; border-collapse: collapse; background: var(--weiss); border-radius: var(--radius); overflow: hidden; box-shadow: var(--schatten); }
+.preis-tabelle th, .preis-tabelle td { padding: .85rem 1rem; text-align: left; border-bottom: 1px solid var(--grau-hell); }
+.preis-tabelle thead th { background: var(--navy); color: var(--weiss); }
+.preis-tabelle td:not(:first-child), .preis-tabelle th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.preis-tabelle tbody tr:last-child td { border-bottom: 0; }
+
+.anmelde-layout { display: grid; gap: 2rem; grid-template-columns: 1.4fr 1fr; align-items: start; }
+@media (max-width: 860px) { .anmelde-layout { grid-template-columns: 1fr; } }
+
+fieldset { border: 0; padding: 0; margin: 0 0 1.6rem; min-width: 0; }
+legend { font-weight: 800; font-size: 1.15rem; margin-bottom: .7rem; padding: 0; }
+.feld { display: flex; flex-direction: column; gap: .3rem; margin-bottom: 1rem; }
+.feld label { font-weight: 600; }
+.feld-hinweis { font-size: .9rem; color: var(--grau); }
+input[type="text"], input[type="email"], select {
+  font: inherit; color: var(--navy);
+  padding: .65rem .8rem; border: 2px solid var(--grau-hell); border-radius: 10px; background: var(--weiss);
+  width: 100%;
+}
+input:focus, select:focus { border-color: var(--tuerkis-dunkel); }
+select:disabled { background: var(--offwhite); color: var(--grau); }
+.zwei-spalten { display: grid; gap: 0 1rem; grid-template-columns: 1fr 1fr; }
+@media (max-width: 520px) { .zwei-spalten { grid-template-columns: 1fr; } }
+
+.optionen { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.option { position: relative; }
+.option input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
+.option label {
+  display: block; text-align: center; cursor: pointer;
+  border: 2px solid var(--grau-hell); border-radius: 10px; padding: .7rem .5rem; background: var(--weiss);
+  font-weight: 700;
+}
+.option label small { display: block; font-weight: 400; color: var(--grau); }
+.option input:checked + label { border-color: var(--tuerkis-dunkel); background: #E6F5F4; }
+.option input:focus-visible + label { outline: 3px solid var(--koralle); outline-offset: 2px; }
+
+.checkbox { display: flex; gap: .7rem; align-items: flex-start; margin-bottom: .8rem; }
+.checkbox input { width: 22px; height: 22px; margin-top: .15rem; accent-color: var(--tuerkis-dunkel); flex-shrink: 0; }
+
+.preis-box { position: sticky; top: 96px; }
+.preis-box h2 { font-size: 1.4rem; }
+.preis-zeilen { list-style: none; padding: 0; margin: 0 0 1rem; }
+.preis-zeilen li { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; border-bottom: 1px dashed var(--grau-hell); }
+.preis-zeilen li.rabatt { color: var(--tuerkis-dunkel); font-weight: 600; }
+.preis-total { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; font-weight: 800; font-size: 1.15rem; }
+.preis-total output { font-size: 2rem; color: var(--navy); font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .preis-box { position: static; } }
+
+.meldung {
+  margin-top: 1rem; padding: 1rem 1.2rem; border-radius: 10px;
+  background: #FFF1EC; border-left: 6px solid var(--koralle); font-weight: 700;
+}
+.meldung[hidden] { display: none; }
+
+.hinweis-box {
+  background: #FFF1EC; border-left: 6px solid var(--koralle);
+  border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 2rem;
+}
+
+/* ---------- Partner ---------- */
+.paket { display: flex; flex-direction: column; gap: .4rem; }
+.paket h3 { margin: 0; }
+.paket .anzahl { font-weight: 700; color: var(--grau); text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; margin: 0; }
+.paket .preis { font-size: 2rem; font-weight: 800; margin: .2rem 0 .6rem; }
+.paket ul { padding-left: 1.2rem; margin: 0; }
+.paket--top { border-top: 6px solid var(--koralle); }
+
+.platzhalter-logo {
+  display: grid; place-items: center; min-height: 110px;
+  border: 2px dashed var(--grau-hell); border-radius: 10px;
+  color: var(--grau); font-weight: 700; text-align: center; padding: 1rem;
+  background: var(--offwhite);
+}
+.kategorie h3 { margin-top: 1rem; }
+
+/* ---------- Timeline ---------- */
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; max-width: 760px; }
+.timeline::before { content: ""; position: absolute; left: 19px; top: 8px; bottom: 8px; width: 4px; background: var(--tuerkis); border-radius: 2px; }
+.timeline li { position: relative; padding: 0 0 2rem 4rem; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline .punkt {
+  position: absolute; left: 0; top: 0;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--navy); color: var(--weiss); font-weight: 800;
+  display: grid; place-items: center; border: 4px solid var(--offwhite);
+}
+.timeline li.hervorgehoben .punkt { background: var(--koralle); color: var(--navy); }
+.timeline h3 { margin: 0 0 .1rem; }
+.timeline .zeit { font-weight: 700; color: var(--tuerkis-dunkel); margin: 0 0 .3rem; }
+
+.vol { font-weight: 800; color: var(--tuerkis-dunkel); text-transform: uppercase; letter-spacing: .1em; font-size: .85rem; margin: 0; }
+
+/* ---------- FAQ ---------- */
+.faq { display: grid; gap: 1rem; max-width: 820px; }
+.faq details { background: var(--weiss); border-radius: var(--radius); box-shadow: var(--schatten); }
+.faq summary {
+  cursor: pointer; list-style: none;
+  padding: 1.1rem 3.2rem 1.1rem 1.4rem; font-weight: 700; font-size: 1.1rem; position: relative;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+"; position: absolute; right: 1.3rem; top: 50%; transform: translateY(-50%);
+  font-size: 1.6rem; color: var(--tuerkis-dunkel); font-weight: 400;
+}
+.faq details[open] summary::after { content: "–"; }
+.faq details > div { padding: 0 1.4rem 1.2rem; }
+
+/* ---------- Impressum / Bildnachweis ---------- */
+.inhalt { max-width: 860px; }
+.inhalt h2 { margin-top: 2.4rem; font-size: 1.6rem; }
+.inhalt h2:first-child { margin-top: 0; }
+.bildnachweis { width: 100%; border-collapse: collapse; font-size: .95rem; background: var(--weiss); }
+.bildnachweis th, .bildnachweis td { border: 1px solid var(--grau-hell); padding: .6rem .7rem; text-align: left; vertical-align: top; }
+.bildnachweis th { background: var(--navy); color: var(--weiss); }
+.tabelle-scroll { overflow-x: auto; }
+
+/* ---------- Fussbereich ---------- */
+.site-footer { background: var(--navy); color: var(--weiss); padding: 3rem 0 1.5rem; }
+.site-footer a { color: #7FE0D8; }
+.footer-raster { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 2rem; }
+.footer-raster h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .1em; margin-bottom: .7rem; }
+.footer-raster ul { list-style: none; padding: 0; margin: 0; }
+.footer-raster li { margin-bottom: .3rem; }
+.footer-raster address { font-style: normal; }
+.footer-logo { height: 40px; width: auto; margin-bottom: 1rem; }
+.schulprojekt-hinweis {
+  border-top: 1px solid rgba(255,255,255,.2); padding-top: 1.2rem;
+  font-size: .95rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem;
+}
+.schulprojekt-hinweis strong { color: var(--koralle); }
+
+/* ---------- Bewegung reduzieren ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
