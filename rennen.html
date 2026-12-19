@@ -1,2 +1,101 @@
 <!DOCTYPE html>
-<html lang="de-CH"><head><meta charset="utf-8"><title>Skymiler</title></head><body></body></html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rennkalender 2027 – Skymiler World Run Series</title>
+  <meta name="description" content="Alle 12 Rennen der Skymiler World Run Series 2027 mit Datum und Distanzen.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0E2A47">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img src="img/logo-weiss.png" alt="Skymiler World Run Series – zur Startseite" width="400" height="120">
+      </a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="hauptnavigation" aria-label="Menü öffnen">
+        <span></span>
+      </button>
+      <nav class="site-nav" id="hauptnavigation" aria-label="Hauptnavigation">
+        <ul class="nav-liste">
+          <li><a href="index.html">Start</a></li>
+          <li><a href="rennen.html" aria-current="page">Rennen</a></li>
+          <li><a href="anmeldung.html">Anmeldung</a></li>
+          <li><a href="partner.html">Partner</a></li>
+          <li><a href="ueber-uns.html">Über uns</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li class="nav-cta"><a href="anmeldung.html">Jetzt anmelden</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <section class="seitenkopf seitenkopf--bild" style="background-image: url('img/new-york.jpg');">
+      <div class="container">
+        <h1>Rennkalender 2027</h1>
+        <p>12 Städte auf 6 Kontinenten, jeweils mit 5 km, 10 km, Halbmarathon und Marathon. Von Tokio im März bis zum Saisonfinale in Dubai im Dezember.</p>
+      </div>
+    </section>
+
+    <section class="abschnitt" aria-labelledby="kalender-titel">
+      <div class="container">
+        <h2 id="kalender-titel" class="visuell-versteckt">Alle Rennen</h2>
+        <div class="filter" id="filter" role="group" aria-label="Rennen nach Kontinent filtern">
+          <button type="button" data-kontinent="alle" aria-pressed="true">Alle</button>
+          <button type="button" data-kontinent="Asien" aria-pressed="false">Asien</button>
+          <button type="button" data-kontinent="Europa" aria-pressed="false">Europa</button>
+          <button type="button" data-kontinent="Nordamerika" aria-pressed="false">Nordamerika</button>
+          <button type="button" data-kontinent="Ozeanien" aria-pressed="false">Ozeanien</button>
+          <button type="button" data-kontinent="Afrika" aria-pressed="false">Afrika</button>
+          <button type="button" data-kontinent="Südamerika" aria-pressed="false">Südamerika</button>
+        </div>
+        <p class="treffer" id="treffer" aria-live="polite"></p>
+        <ul class="rennen-liste" id="rennen-liste"></ul>
+        <noscript>
+          <p>Bitte JavaScript aktivieren, um die Rennkarten zu sehen. Kurzübersicht: Tokio 14.03. · Paris 11.04. · London 02.05. · New York 23.05. · Berlin 13.06. · Singapur 04.07. (Nachtlauf) · Sydney 25.07. · Vancouver 22.08. · Genf 12.09. · Kapstadt 03.10. · Rio de Janeiro 07.11. · Dubai 05.12.2027 (Saisonfinale)</p>
+        </noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-raster">
+        <div>
+          <img class="footer-logo" src="img/logo-weiss.png" alt="Skymiler World Run Series" width="400" height="120" loading="lazy">
+          <p>The World Runs Together.</p>
+        </div>
+        <div>
+          <h2>Kontakt</h2>
+          <address>
+            Skymiler AG<br>
+            Seestrasse 233<br>
+            8810 Horgen
+          </address>
+        </div>
+        <div>
+          <h2>Rechtliches</h2>
+          <ul>
+            <li><a href="impressum.html">Impressum</a></li>
+            <li><a href="impressum.html#bildnachweis">Bildnachweis</a></li>
+            <li><a href="faq.html">Häufige Fragen</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="schulprojekt-hinweis">
+        <span><strong>Schulprojekt BZZ Stäfa</strong> – die Skymiler AG ist eine fiktive Firma. Anmeldungen sind nicht möglich.</span>
+        <span>© 2026 Skymiler AG (fiktiv)</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/rennen-daten.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

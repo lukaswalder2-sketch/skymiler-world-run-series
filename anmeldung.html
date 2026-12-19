@@ -1,2 +1,174 @@
 <!DOCTYPE html>
-<html lang="de-CH"><head><meta charset="utf-8"><title>Skymiler</title></head><body></body></html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anmeldung und Preise – Skymiler World Run Series</title>
+  <meta name="description" content="Startgebühren, Rabatte und Preisrechner der Skymiler World Run Series 2027 (Schulprojekt – keine echte Anmeldung).">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0E2A47">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img src="img/logo-weiss.png" alt="Skymiler World Run Series – zur Startseite" width="400" height="120">
+      </a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="hauptnavigation" aria-label="Menü öffnen">
+        <span></span>
+      </button>
+      <nav class="site-nav" id="hauptnavigation" aria-label="Hauptnavigation">
+        <ul class="nav-liste">
+          <li><a href="index.html">Start</a></li>
+          <li><a href="rennen.html">Rennen</a></li>
+          <li><a href="anmeldung.html" aria-current="page">Anmeldung</a></li>
+          <li><a href="partner.html">Partner</a></li>
+          <li><a href="ueber-uns.html">Über uns</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li class="nav-cta"><a href="anmeldung.html">Jetzt anmelden</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <section class="seitenkopf seitenkopf--bild" style="background-image: url('img/paris.jpg');">
+      <div class="container">
+        <h1>Startplätze und Preise</h1>
+        <p>Wähle Rennen und Distanz und sieh sofort, was dein Startplatz kostet.</p>
+      </div>
+    </section>
+
+    <section class="abschnitt" aria-labelledby="preise-titel">
+      <div class="container">
+        <div class="hinweis-box" role="note">
+          <strong>Hinweis:</strong> Dies ist ein Schulprojekt. Das Formular unten ist nur eine Vorführung – es werden keine Daten gesendet oder gespeichert, und es gibt keine Zahlung.
+        </div>
+
+        <h2 id="preise-titel">Startgebühren pro Rennen</h2>
+        <div class="tabelle-scroll">
+          <table class="preis-tabelle">
+            <caption class="visuell-versteckt">Startgebühren in CHF pro Rennen und Distanz</caption>
+            <thead>
+              <tr><th scope="col">Distanz</th><th scope="col">Normalpreis</th><th scope="col">Early Bird (−20 %)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">5 km</th><td>CHF 45.00</td><td>CHF 36.00</td></tr>
+              <tr><th scope="row">10 km</th><td>CHF 65.00</td><td>CHF 52.00</td></tr>
+              <tr><th scope="row">Halbmarathon</th><td>CHF 95.00</td><td>CHF 76.00</td></tr>
+              <tr><th scope="row">Marathon</th><td>CHF 145.00</td><td>CHF 116.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:1rem"><strong>Series Pass:</strong> alle 12 Rennen in einer Distanz, −15 % auf den Gesamtpreis. Early Bird und Series Pass lassen sich kombinieren; die Rabatte werden nacheinander abgezogen.</p>
+      </div>
+    </section>
+
+    <section class="abschnitt abschnitt--weiss" aria-labelledby="rechner-titel">
+      <div class="container">
+        <h2 id="rechner-titel">Preisrechner und Anmeldung</h2>
+        <form id="anmeldeformular" class="anmelde-layout" novalidate>
+          <div>
+            <fieldset>
+              <legend>1. Rennen</legend>
+              <div class="feld">
+                <label for="rennen">Rennen auswählen</label>
+                <select id="rennen" name="rennen"></select>
+                <span class="feld-hinweis">Mit dem Series Pass sind automatisch alle 12 Rennen gebucht.</span>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>2. Distanz</legend>
+              <div class="optionen">
+                <div class="option"><input type="radio" id="d-5k" name="distanz" value="5k"><label for="d-5k">5 km<small>CHF 45</small></label></div>
+                <div class="option"><input type="radio" id="d-10k" name="distanz" value="10k" checked><label for="d-10k">10 km<small>CHF 65</small></label></div>
+                <div class="option"><input type="radio" id="d-hm" name="distanz" value="hm"><label for="d-hm">Halbmarathon<small>CHF 95</small></label></div>
+                <div class="option"><input type="radio" id="d-m" name="distanz" value="m"><label for="d-m">Marathon<small>CHF 145</small></label></div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>3. Rabatte</legend>
+              <div class="checkbox">
+                <input type="checkbox" id="early-bird" name="early-bird">
+                <label for="early-bird"><strong>Early Bird</strong> – −20 % für frühe Anmeldungen</label>
+              </div>
+              <div class="checkbox">
+                <input type="checkbox" id="series-pass" name="series-pass">
+                <label for="series-pass"><strong>Series Pass</strong> – alle 12 Rennen, −15 %</label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>4. Angaben (Vorführung)</legend>
+              <div class="zwei-spalten">
+                <div class="feld">
+                  <label for="vorname">Vorname</label>
+                  <input type="text" id="vorname" name="vorname" autocomplete="off">
+                </div>
+                <div class="feld">
+                  <label for="nachname">Nachname</label>
+                  <input type="text" id="nachname" name="nachname" autocomplete="off">
+                </div>
+              </div>
+              <div class="feld">
+                <label for="email">E-Mail</label>
+                <input type="email" id="email" name="email" autocomplete="off">
+                <span class="feld-hinweis">Wird nicht gespeichert und nicht versendet.</span>
+              </div>
+            </fieldset>
+          </div>
+
+          <aside class="bib preis-box" aria-labelledby="preis-titel">
+            <h2 id="preis-titel">Dein Preis</h2>
+            <ul class="preis-zeilen" id="preis-zeilen" aria-live="polite"></ul>
+            <p class="preis-total">Total <output id="preis-total" for="rennen early-bird series-pass">CHF 0.00</output></p>
+            <button class="btn btn--cta" type="submit" style="width:100%">Anmeldung absenden</button>
+            <button class="btn" type="reset" style="width:100%;margin-top:.5rem;background:none;color:var(--grau)">Zurücksetzen</button>
+            <p class="meldung" id="meldung" role="status" tabindex="-1" hidden></p>
+          </aside>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-raster">
+        <div>
+          <img class="footer-logo" src="img/logo-weiss.png" alt="Skymiler World Run Series" width="400" height="120" loading="lazy">
+          <p>The World Runs Together.</p>
+        </div>
+        <div>
+          <h2>Kontakt</h2>
+          <address>
+            Skymiler AG<br>
+            Seestrasse 233<br>
+            8810 Horgen
+          </address>
+        </div>
+        <div>
+          <h2>Rechtliches</h2>
+          <ul>
+            <li><a href="impressum.html">Impressum</a></li>
+            <li><a href="impressum.html#bildnachweis">Bildnachweis</a></li>
+            <li><a href="faq.html">Häufige Fragen</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="schulprojekt-hinweis">
+        <span><strong>Schulprojekt BZZ Stäfa</strong> – die Skymiler AG ist eine fiktive Firma. Anmeldungen sind nicht möglich.</span>
+        <span>© 2026 Skymiler AG (fiktiv)</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/rennen-daten.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,2 +1,159 @@
 <!DOCTYPE html>
-<html lang="de-CH"><head><meta charset="utf-8"><title>Skymiler</title></head><body></body></html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skymiler World Run Series 2027 – The World Runs Together</title>
+  <meta name="description" content="12 Weltstädte, 4 Distanzen, eine Serie: die Skymiler World Run Series 2027 (Schulprojekt, fiktiv).">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0E2A47">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img src="img/logo-weiss.png" alt="Skymiler World Run Series – zur Startseite" width="400" height="120">
+      </a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="hauptnavigation" aria-label="Menü öffnen">
+        <span></span>
+      </button>
+      <nav class="site-nav" id="hauptnavigation" aria-label="Hauptnavigation">
+        <ul class="nav-liste">
+          <li><a href="index.html" aria-current="page">Start</a></li>
+          <li><a href="rennen.html">Rennen</a></li>
+          <li><a href="anmeldung.html">Anmeldung</a></li>
+          <li><a href="partner.html">Partner</a></li>
+          <li><a href="ueber-uns.html">Über uns</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li class="nav-cta"><a href="anmeldung.html">Jetzt anmelden</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <section class="hero" style="background-image: url('img/london.jpg');" aria-labelledby="hero-titel">
+      <div class="container hero-inhalt">
+        <span class="overline">Saison 2027 · 12 Weltstädte</span>
+        <h1 id="hero-titel">Skymiler World Run Series 2027</h1>
+        <p class="claim">The World Runs Together</p>
+        <div class="knoepfe">
+          <a class="btn btn--cta" href="anmeldung.html">Jetzt anmelden</a>
+          <a class="btn btn--outline" href="rennen.html">Rennkalender ansehen</a>
+        </div>
+      </div>
+    </section>
+    <p class="visuell-versteckt">Titelbild: Läuferinnen und Läufer überqueren die Tower Bridge in London unter einem Skymiler-Torbogen.</p>
+
+    <section class="countdown-band" aria-labelledby="countdown-titel">
+      <div class="container countdown-inner">
+        <p class="countdown-titel" id="countdown-titel">
+          Startschuss in Tokio
+          <small>Sonntag, 14.03.2027, 08:00 Uhr Ortszeit (00:00 Uhr Schweizer Zeit)</small>
+        </p>
+        <ul class="countdown" id="countdown" aria-label="Verbleibende Zeit bis zum ersten Rennen">
+          <li><span class="wert" data-einheit="tage">–</span><span class="einheit">Tage</span></li>
+          <li><span class="wert" data-einheit="stunden">–</span><span class="einheit">Std.</span></li>
+          <li><span class="wert" data-einheit="minuten">–</span><span class="einheit">Min.</span></li>
+          <li><span class="wert" data-einheit="sekunden">–</span><span class="einheit">Sek.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="abschnitt" aria-labelledby="kennzahlen-titel">
+      <div class="container">
+        <h2 id="kennzahlen-titel" class="visuell-versteckt">Die Serie in Zahlen</h2>
+        <ul class="raster raster--4" style="list-style:none;padding:0;margin:0;">
+          <li class="bib bib--kennzahl"><span class="zahl">12</span><span class="label">Weltstädte</span></li>
+          <li class="bib bib--kennzahl"><span class="zahl">4</span><span class="label">Distanzen</span></li>
+          <li class="bib bib--kennzahl"><span class="zahl">136'000</span><span class="label">Teilnehmende</span></li>
+          <li class="bib bib--kennzahl"><span class="zahl">9</span><span class="label">Monate Saison</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="abschnitt abschnitt--weiss" aria-labelledby="naechste-titel">
+      <div class="container">
+        <div class="abschnitt-kopf">
+          <h2 id="naechste-titel">Die nächsten Rennen</h2>
+          <a class="btn btn--sekundaer" href="rennen.html">Alle 12 Rennen</a>
+        </div>
+        <ul class="rennen-liste" id="naechste-rennen"></ul>
+        <noscript><p>Bitte JavaScript aktivieren, um die nächsten Rennen zu sehen – oder direkt den <a href="rennen.html">Rennkalender</a> öffnen.</p></noscript>
+      </div>
+    </section>
+
+    <section class="abschnitt" aria-labelledby="warum-titel">
+      <div class="container">
+        <h2 id="warum-titel">Warum mitlaufen?</h2>
+        <p class="einleitung">Egal ob erste 5 km oder zwölfter Marathon: Bei Skymiler läufst du nicht nur ein Rennen, sondern wirst Teil einer weltweiten Lauf-Community.</p>
+        <div class="raster raster--3">
+          <article class="bib vorteil">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2l3 7M17 2l-3 7"/><circle cx="12" cy="15" r="6"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 14.6l2-.3z"/></svg></div>
+            <h3>Medaille und Finisherfoto</h3>
+            <p>Jede Stadt hat ihre eigene Finisher-Medaille. Dazu gibt es ein professionelles Finisherfoto vom Zieleinlauf – kostenlos zum Download.</p>
+          </article>
+          <article class="bib vorteil">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></div>
+            <h3>Series Pass für alle 12 Städte</h3>
+            <p>Einmal buchen, die ganze Welt laufen: Mit dem Series Pass sicherst du dir deinen Startplatz in allen 12 Städten und sparst 15 %.</p>
+          </article>
+          <article class="bib vorteil">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3"/></svg></div>
+            <h3>Finale in Dubai</h3>
+            <p>Am 05.12.2027 endet die Saison mit dem grossen Finale in Dubai – Start vor Sonnenaufgang, Siegerehrung der Serienwertung inklusive.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="abschnitt abschnitt--navy" aria-labelledby="cta-titel">
+      <div class="container abschnitt-kopf">
+        <div>
+          <h2 id="cta-titel">Bereit für die Startlinie?</h2>
+          <p style="margin:0">Preise ab CHF 45 pro Rennen – mit Early Bird und Series Pass noch günstiger.</p>
+        </div>
+        <a class="btn btn--cta" href="anmeldung.html">Jetzt anmelden</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-raster">
+        <div>
+          <img class="footer-logo" src="img/logo-weiss.png" alt="Skymiler World Run Series" width="400" height="120" loading="lazy">
+          <p>The World Runs Together.</p>
+        </div>
+        <div>
+          <h2>Kontakt</h2>
+          <address>
+            Skymiler AG<br>
+            Seestrasse 233<br>
+            8810 Horgen
+          </address>
+        </div>
+        <div>
+          <h2>Rechtliches</h2>
+          <ul>
+            <li><a href="impressum.html">Impressum</a></li>
+            <li><a href="impressum.html#bildnachweis">Bildnachweis</a></li>
+            <li><a href="faq.html">Häufige Fragen</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="schulprojekt-hinweis">
+        <span><strong>Schulprojekt BZZ Stäfa</strong> – die Skymiler AG ist eine fiktive Firma. Anmeldungen sind nicht möglich.</span>
+        <span>© 2026 Skymiler AG (fiktiv)</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/rennen-daten.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
