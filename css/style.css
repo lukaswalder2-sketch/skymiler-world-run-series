@@ -422,6 +422,54 @@ select:disabled { background: var(--offwhite); color: var(--grau); }
 }
 .schulprojekt-hinweis strong { color: var(--koralle); }
 
+/* ---------- Hinweisstreifen Schulprojekt (Startseite) ---------- */
+.hinweis-streifen {
+  margin: 0; padding: .4rem 1.25rem;
+  background: var(--offwhite); color: var(--grau);
+  border-bottom: 1px solid var(--grau-hell);
+  font-size: .85rem; text-align: center;
+}
+
+/* ---------- Bild + Text nebeneinander (Race Village, Partner) ---------- */
+.feature { display: grid; gap: 2.5rem; grid-template-columns: 1.15fr 1fr; align-items: center; }
+.feature--umgekehrt .feature-bild { order: 2; }
+@media (max-width: 860px) {
+  .feature { grid-template-columns: 1fr; gap: 1.5rem; }
+  .feature--umgekehrt .feature-bild { order: 0; }
+}
+.feature-bild { margin: 0; }
+.feature-bild img { width: 100%; border-radius: var(--radius); box-shadow: var(--schatten); }
+.feature-bild figcaption { margin-top: .6rem; font-size: .9rem; color: var(--grau); }
+.feature h2 { margin-top: .2rem; }
+.haken-liste { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.haken-liste li { position: relative; padding-left: 1.9rem; margin-bottom: .45rem; }
+.haken-liste li::before {
+  content: ""; position: absolute; left: 0; top: .3em;
+  width: 1.15rem; height: 1.15rem; border-radius: 50%;
+  background: var(--tuerkis-dunkel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 70% no-repeat;
+}
+
+/* ---------- Grand Finale Dubai ---------- */
+.finale {
+  position: relative; color: var(--weiss);
+  background: var(--navy) center 30% / cover no-repeat;
+  min-height: 520px; display: grid; align-items: center;
+}
+.finale::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(14,42,71,.94) 0%, rgba(14,42,71,.75) 45%, rgba(14,42,71,.1) 100%);
+}
+.finale-inhalt { position: relative; padding: 4rem 0; }
+.finale-inhalt > * { max-width: 34rem; }
+.finale .overline {
+  display: inline-block; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  background: var(--koralle); color: var(--navy); padding: .25rem .7rem; border-radius: 6px; margin-bottom: 1rem;
+}
+.finale p { font-size: 1.1rem; }
+@media (max-width: 700px) {
+  .finale::before { background: rgba(14,42,71,.82); }
+}
+
 /* ---------- Bewegung reduzieren ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -18,21 +18,21 @@ const RENNEN = [
   { nr: 4,  stadt: "New York",       land: "USA",             kontinent: "Nordamerika",  datum: "2027-05-23", bild: "new-york.jpg",
     alt: "Skymiler-Rennen auf der Brooklyn Bridge in New York mit der Skyline von Manhattan" },
   { nr: 5,  stadt: "Berlin",         land: "Deutschland",     kontinent: "Europa",       datum: "2027-06-13", bild: "berlin.jpg",
-    alt: "Race Village des Skymiler-Rennens in Berlin beim Brandenburger Tor" },
+    alt: "Skymiler Race Village vor dem Brandenburger Tor in Berlin mit Zelten, Bühne und Startnummernausgabe" },
   { nr: 6,  stadt: "Singapur",       land: "Singapur",        kontinent: "Asien",        datum: "2027-07-04", bild: "singapur.jpg",
-    alt: "Nachtlauf der Skymiler-Serie in Singapur an der Marina Bay", besonderheit: "Nachtlauf" },
+    alt: "Nachtlauf der Skymiler-Serie über die beleuchtete Helix-Brücke an der Marina Bay in Singapur", besonderheit: "Nachtlauf" },
   { nr: 7,  stadt: "Sydney",         land: "Australien",      kontinent: "Ozeanien",     datum: "2027-07-25", bild: "sydney.jpg",
     alt: "Läuferinnen und Läufer beim Skymiler-Rennen in Sydney vor dem Opernhaus" },
   { nr: 8,  stadt: "Vancouver",      land: "Kanada",          kontinent: "Nordamerika",  datum: "2027-08-22", bild: "vancouver.jpg",
     alt: "Skymiler-Rennen in Vancouver" },
   { nr: 9,  stadt: "Genf",           land: "Schweiz",         kontinent: "Europa",       datum: "2027-09-12", bild: "genf.jpg",
-    alt: "Skymiler-Rennen in Genf am Seeufer mit dem Jet d'eau" },
+    alt: "Verpflegungsstand beim Skymiler-Rennen in Genf, im Hintergrund der Jet d'eau mit Regenbogen" },
   { nr: 10, stadt: "Kapstadt",       land: "Südafrika",       kontinent: "Afrika",       datum: "2027-10-03", bild: "kapstadt.jpg",
     alt: "Skymiler-Rennen in Kapstadt" },
   { nr: 11, stadt: "Rio de Janeiro", land: "Brasilien",       kontinent: "Südamerika",   datum: "2027-11-07", bild: "rio.jpg",
-    alt: "Zieleinlauf des Skymiler-Rennens an der Copacabana in Rio de Janeiro" },
+    alt: "Jubelnde Läuferinnen und Läufer im Ziel des Skymiler-Rennens an der Copacabana in Rio de Janeiro" },
   { nr: 12, stadt: "Dubai",          land: "Vereinigte Arabische Emirate", kontinent: "Asien", datum: "2027-12-05", bild: "dubai.jpg",
-    alt: "Saisonfinale der Skymiler-Serie in Dubai", besonderheit: "Saisonfinale" }
+    alt: "Läuferinnen und Läufer beim Grand Finale der Skymiler-Serie in Dubai bei Sonnenaufgang, im Hintergrund der Burj Khalifa", besonderheit: "Saisonfinale" }
 ];
 
 const DISTANZEN = [
