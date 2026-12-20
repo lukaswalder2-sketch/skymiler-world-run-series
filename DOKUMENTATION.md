@@ -3,7 +3,7 @@
 **Projekt:** IDAF2 – Skymiler Volume III Race Series · Webseite «Skymiler World Run Series 2027»
 **Autor:** Lukas Walder, KVM 25c, BZZ Stäfa
 **KI-Tool:** Claude Code (Anthropic), Modell Claude Opus 5.5, in der Claude-Desktop-App unter Windows 11
-**Datum:** Samstag, 19.12.2026
+**Datum:** Samstag, 19.12.2026 (Erstellung) · Sonntag, 20.12.2026 (Ergänzung neue Bilder)
 **Live-Seite:** https://lukaswalder2-sketch.github.io/skymiler-world-run-series/
 **Repository:** https://github.com/lukaswalder2-sketch/skymiler-world-run-series
 
@@ -96,7 +96,9 @@ git log --oneline
 | `589db2d` | Design und JavaScript-Grundfunktionen erstellt |
 | `6fd7dfd` | Inhalte aller Seiten erstellt |
 | `fa0a11e` | Lokaler Test: Startnummer-Punkte über Bildern sichtbar gemacht |
-| *(siehe `git log`)* | Dokumentation ergänzt |
+| `a0d5282` | Dokumentation ergänzt |
+| `003118e` | Neue Bilder Dubai, Berlin, Genf, Singapur und Rio eingebaut |
+| *(siehe `git log`)* | Dokumentation zur Bild-Ergänzung nachgeführt |
 
 Der Hash des letzten Commits kann nicht in der Datei stehen, die in diesem Commit gespeichert wird. Er ist mit `git log --oneline` oder auf GitHub unter «Commits» sichtbar.
 
@@ -121,7 +123,7 @@ Jeder Commit enthält zusätzlich den Vermerk `Co-Authored-By: Claude`, damit na
 ## 5. Tests
 
 **Lokal (http://localhost:8000) und online (GitHub Pages):**
-- Alle 7 Seiten erreichbar. Alle internen Links, Bilder, CSS- und JS-Dateien laden (17 Dateien geprüft, 0 Fehler). Relative Pfade funktionieren auch im Unterordner von GitHub Pages.
+- Alle 7 Seiten erreichbar. Alle internen Links, Bilder, CSS- und JS-Dateien laden (17 Dateien geprüft, nach der Ergänzung vom 20.12.2026 20 Dateien, jeweils 0 Fehler). Relative Pfade funktionieren auch im Unterordner von GitHub Pages.
 - Jede Seite hat `header`, `nav`, `main` und `footer` sowie genau eine Hauptüberschrift (`h1`). Alle Bilder haben einen `alt`-Text. Kein «ß» in den Texten.
 - Countdown: 84 Tage, 14 Stunden bis zum 14.03.2027, 08:00 Uhr Tokio (= 00:00 Uhr Schweizer Zeit).
 - Filter «Asien»: Tokio, Singapur und Dubai (3 Rennen).
@@ -139,3 +141,42 @@ Jeder Commit enthält zusätzlich den Vermerk `Co-Authored-By: Claude`, damit na
 1. Prompt-Datei «Prompt_Claude_Code_Webseite.md» (vollständiger Auftrag mit den Schritten 1–8) und dazu: «erstelle. stelle Rückfragen bei unklarheiten?»
 2. Antworten auf die Rückfragen: «1. nutze die mail: [E-Mail-Adresse]. 2. Ist egal. 3. passt 4. Ja. 5. ja 6. passt schon»
 3. «Login erledigt» (nach `gh auth login`)
+4. Ergänzung vom 20.12.2026: «1. Die 5 neuen Bilder einbauen: Rennkarten für Dubai, Berlin, Genf, Singapur und Rio, neue Abschnitte «Race Village» und «Grand Finale Dubai» auf der Startseite, Genf-Bild auf der Partner-Seite. 2. Den Bildnachweis im Impressum ergänzen. 3. Einen dezenten Hinweisstreifen auf der Startseite anbringen: Schulprojekt, Lukas Walder, KVM 25c. 4. Testen, veröffentlichen und die DOKUMENTATION.md ergänzen.»
+
+---
+
+## 8. Ergänzung vom 20.12.2026: neue KI-Bilder
+
+### Protokoll
+
+| Zeit | Schritt | Was gemacht wurde |
+|---|---|---|
+| 11:20 | Auftrag | 5 neue KI-Bilder (Dubai, Berlin Race Village, Genf, Singapur Nachtlauf, Rio Zieleinlauf) liegen in `02_Bilder\KI-Bilder` |
+| 11:21 | Bilder optimieren | Mit dem gleichen Python-Skript auf 1600 px verkleinert, JPG 235–339 KB. Originale unverändert. Jedes Bild angeschaut und einen passenden `alt`-Text geschrieben |
+| 11:23 | Einbauen | Rennkarten Dubai, Berlin, Genf, Singapur und Rio zeigen jetzt Bilder statt Farbflächen. Startseite: neue Abschnitte «Race Village» (Berlin-Bild, Bild links, Text rechts) und «Grand Finale Dubai» (Bild über die ganze Breite). Partner-Seite: Genf-Bild als Beispiel «Ihre Marke an der Strecke» |
+| 11:25 | Bildnachweis und Hinweis | Die 5 vorbereiteten Zeilen im Bildnachweis aktiviert und um die Verwendung ergänzt. Dezenter Hinweisstreifen oben auf der Startseite: «Schulprojekt von Lukas Walder, KVM 25c, BZZ Stäfa – die Skymiler AG ist fiktiv.» |
+| 11:26 | Commit | `003118e` «Neue Bilder Dubai, Berlin, Genf, Singapur und Rio eingebaut» |
+| 11:26 | Lokaler Test | Alle Seiten, Links, Bilder, Alt-Texte und die Handy-Breite (375 px) per Skript geprüft, neue Abschnitte in Desktop-Breite angeschaut: ohne Fehler |
+| 11:27 | Veröffentlichen | `git push`, GitHub Pages baut die Seite automatisch neu |
+| 11:31 | Online-Test | Live-Seite geprüft: alle 20 Dateien laden, die neuen Abschnitte und der Hinweisstreifen sind online |
+| 11:32 | Dokumentation | README und dieses Kapitel nachgeführt, Commit und Push |
+
+### Befehle
+
+```powershell
+python bilder2.py                 # 5 neue Bilder verkleinern
+python -m http.server 8000        # lokal testen
+git add -A
+git commit -m "Neue Bilder Dubai, Berlin, Genf, Singapur und Rio eingebaut"
+git push                          # GitHub Pages baut automatisch neu
+gh api repos/lukaswalder2-sketch/skymiler-world-run-series/pages/builds/latest --jq .status   # "built"
+```
+
+### Probleme und Lösungen
+
+| Problem | Lösung |
+|---|---|
+| Die Statusabfrage für den GitHub-Pages-Build lieferte in PowerShell einen Fehler, weil die Anführungszeichen im `--jq`-Ausdruck falsch übergeben wurden. | Einfachere Abfrage ohne Anführungszeichen verwendet (`--jq .status`). Der Build war erfolgreich. |
+| Auf den KI-Bildern sind teilweise falsch geschriebene Texte zu sehen, z. B. «WOUEB RUN SERIEIS» auf Fahnen in Dubai oder «SRMILUER APPAREL» in Berlin. | Typischer Fehler von KI-Bildgeneratoren. Auf der Webseite fällt es in der kleinen Darstellung kaum auf; die Bilder wurden unverändert übernommen. |
+| Auf dem Rio-Bild ist im Hintergrund der Schriftzug einer echten Hotelkette auf einem Hochhaus zu sehen (aus dem Originalfoto). | Die Marke erscheint nicht als Partner, sondern nur als Teil der Stadtansicht. Bild unverändert übernommen; beim Partner-Auftritt werden weiterhin nur Platzhalter («Ihre Marke hier») verwendet. |
+| Für Vancouver und Kapstadt gibt es noch keine Bilder. | Diese Karten zeigen weiterhin automatisch die Farbfläche mit dem Stadtnamen. |

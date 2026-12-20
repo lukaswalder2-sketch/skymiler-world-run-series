@@ -39,13 +39,13 @@ img/                  optimierte Bilder (max. 1600 px, unter 400 KB)
 ## Bilder ergänzen
 
 1. Das Bild auf max. 1600 px Breite verkleinern und als JPG unter 400 KB speichern.
-2. Unter dem Namen aus `js/rennen-daten.js` in `img/` ablegen: `dubai.jpg`, `berlin.jpg`, `genf.jpg`, `singapur.jpg` oder `rio.jpg`. Solange ein Bild fehlt, zeigt die Karte automatisch eine Farbfläche mit dem Stadtnamen.
-3. In `impressum.html` die vorbereitete Zeile im Bildnachweis aus dem Kommentar `<!-- ... -->` herausnehmen.
+2. Unter dem Namen aus `js/rennen-daten.js` in `img/` ablegen. Noch ohne Bild sind `vancouver.jpg` und `kapstadt.jpg`. Solange ein Bild fehlt, zeigt die Karte automatisch eine Farbfläche mit dem Stadtnamen.
+3. In `impressum.html` im Bildnachweis eine neue Tabellenzeile mit Originaltitel, Fotograf/in und Lizenz ergänzen (gleicher Aufbau wie die bestehenden Zeilen).
 4. Mit einem Commit ergänzen und pushen:
 
 ```powershell
 git add img impressum.html
-git commit -m "Bild Dubai ergänzt"
+git commit -m "Bild Vancouver ergänzt"
 git push
 ```
 
